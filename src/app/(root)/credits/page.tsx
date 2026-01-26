@@ -1,4 +1,5 @@
-import { SignedIn, auth } from "@clerk/nextjs";
+import { SignedIn } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 
@@ -8,9 +9,8 @@ import { getUserById } from "@/lib/actions/user.action";
 import { plans } from "../../../../constants";
 import Checkout from "@/components/shared/Checkout";
 
-
 const Credits = async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) redirect("/sign-in");
 
